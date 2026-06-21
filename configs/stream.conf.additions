@@ -1,0 +1,14 @@
+# ─────────────────────────────────────────────────────────────────
+# Vehicle trigger-line detector additions for stream.conf
+# (operator-tunable settings exposed in the web UI)
+# ─────────────────────────────────────────────────────────────────
+
+# Output mode per crossing event.
+#   event_only     — timestamp + vehicle class only, no media files
+#   event_snapshot — + one 4K JPEG crop at the crossing moment (default)
+#   event_clip     — + a 4K video clip spanning CLIP_PRE/POST_SECONDS
+EVIDENCE_MODE=event_snapshot
+
+# Pre/post-roll window for event_clip mode (seconds)
+CLIP_PRE_SECONDS=10
+CLIP_POST_SECONDS=10

@@ -1,0 +1,40 @@
+[Unit]
+Description=Vehicle Trigger-Line Detector
+Documentation=file:///etc/jetson-vehicle/README.md
+
+# Explicit ordering: events_adapter and send-stream must be up before we start.
+# The detector waits for the frame sockets and events socket at runtime, but
+# systemd dependency here prevents launch-ordering races at boot.
+After=send-stream.service events-adapter.service network.target
+Requires=send-stream.service events-adapter.service
+
+# A detector crash must NOT take down RTSP or ONVIF.
+# Running as a separate unit (rather than bundled into send-stream) achieves this.
+
+[Service]
+Type=simple
+User=jetson
+Group=jetson
+
+# Config from the existing two-file split
+EnvironmentFile=/etc/jetson-vehicle/stream.conf
+EnvironmentFile=/etc/jetson-vehicle/system.conf
+
+ExecStartPre=/bin/bash /opt/jetson-vehicle/check_vehicle.sh --autofix
+ExecStart=/usr/bin/python3 -m detector.main
+
+WorkingDirectory=/opt/jetson-vehicle
+
+# Restart on crash; give send_stream.sh time to be back up before retrying
+Restart=on-failure
+RestartSec=5
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+# Journal logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vehicle-detector
+
+[Install]
+WantedBy=multi-user.target

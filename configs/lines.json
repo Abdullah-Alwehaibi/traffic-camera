@@ -1,0 +1,45 @@
+{
+  "_comment": "Trigger line definitions. All coordinates normalized 0.0–1.0. Edit via web UI or API — they write this file only.",
+  "lines": [
+    {
+      "id": "line_north",
+      "zone": "line_north_inbound",
+      "enabled": true,
+      "roi": [
+        [0.05, 0.10],
+        [0.95, 0.10],
+        [0.95, 0.90],
+        [0.05, 0.90]
+      ],
+      "line": {
+        "start": [0.05, 0.50],
+        "end":   [0.95, 0.50]
+      },
+      "direction_semantics": {
+        "positive": "in",
+        "negative": "out"
+      },
+      "evidence_mode": null
+    },
+    {
+      "id": "line_south",
+      "zone": "line_south_outbound",
+      "enabled": false,
+      "roi": [
+        [0.10, 0.30],
+        [0.90, 0.30],
+        [0.90, 0.70],
+        [0.10, 0.70]
+      ],
+      "line": {
+        "start": [0.10, 0.60],
+        "end":   [0.90, 0.60]
+      },
+      "direction_semantics": {
+        "positive": "out",
+        "negative": "in"
+      },
+      "evidence_mode": "event_only"
+    }
+  ]
+}

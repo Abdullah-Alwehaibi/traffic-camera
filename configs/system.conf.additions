@@ -1,0 +1,36 @@
+# ─────────────────────────────────────────────────────────────────
+# Vehicle trigger-line detector additions for system.conf
+# (deployment-architecture decisions; not exposed in the web UI)
+# ─────────────────────────────────────────────────────────────────
+
+# Path to normalized trigger-line / ROI definitions.
+# Edit via web UI or REST API — both write only this file.
+TRIGGER_LINES_CONFIG=/etc/jetson-vehicle/lines.json
+
+# Clip sourcing strategy.
+#   local — Option A: rolling MediaMTX segments on this device (default)
+#   nvr   — Option B: delegate to the NVR's own continuous recording
+#            (NVR must expose a timestamp-based clip API and clocks must sync)
+CLIP_SOURCE=local
+
+# Rolling buffer retention (Option A only).
+# Keep at least CLIP_PRE_SECONDS + CLIP_POST_SECONDS + margin.
+MAIN_ROLLING_BUFFER_SECONDS=120
+
+# YOLO inference input resolution (square).  Independent of the SUB frame tier.
+# Raising this increases accuracy at the cost of inference latency.
+VEHICLE_MODEL_INPUT_SIZE=640
+
+# TensorRT engine file (GPU/JetPack-specific — rebuilt by check_vehicle.sh
+# --autofix if it fails to load, e.g. after a JetPack update).
+ENGINE_PATH=/etc/jetson-vehicle/vehicle.engine
+ONNX_PATH=/etc/jetson-vehicle/vehicle.onnx
+
+# Directories
+VIOLATIONS_STORAGE_DIR=/var/lib/jetson-vehicle/violations
+ROLLING_BUFFER_DIR=/var/lib/jetson-vehicle/rolling
+
+# Set to 1 to use re-encode (libx265) for clip stitching instead of stream copy.
+# Only needed if frame-accurate (non-keyframe) trim boundaries are required.
+# Re-encoding 4K H.265 is expensive — leave at 0 unless specifically needed.
+CLIP_REENC=0
